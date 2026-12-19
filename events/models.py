@@ -1,5 +1,6 @@
 from django.db import models
 from django.conf import settings
+from .managers import EventManager
 
 class Category(models.Model):
     name = models.CharField(max_length=100)
@@ -36,6 +37,8 @@ class Event(models.Model):
     event_date = models.DateTimeField()
     is_active = models.BooleanField(default=True, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    objects = EventManager()
 
     def __str__(self):
         return self.title
